@@ -1,0 +1,19 @@
+# Python environments and generated files
+.venv/
+venv/
+ats_env/
+__pycache__/
+*.py[cod]
+
+# Local configuration and runtime data
+.env
+*.db
+*.sqlite3
+*.log
+*.bak
+
+# Tooling and operating-system files
+.DS_Store
+.vscode/
+node_modules/
+*.egg-info/
