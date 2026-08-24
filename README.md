@@ -2,7 +2,7 @@
 
 TalentOS is a local, full-stack resume-to-role matching workspace. It extracts text from PDF resumes, identifies technical skills, measures role alignment, retrieves similar indexed profiles, and records completed evaluations.
 
-**Author:** Tarun Dharma
+**Author:** Tarun Kumar
 
 > TalentOS is a decision-support tool. It must not be used as the sole basis for employment decisions.
 
