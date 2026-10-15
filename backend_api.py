@@ -12,6 +12,7 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
 from ats_core import ATSOptimizer, extract_text_from_pdf
+from llm_engine import ollama_status
 from rag_engine import generate_resume_feedback
 
 
@@ -299,7 +300,10 @@ def health():
             ats is not None,
 
         "dataset":
-            str(DATASET_PATH)
+            str(DATASET_PATH),
+
+        "ollama":
+            ollama_status(),
     }
 
 
@@ -607,7 +611,16 @@ async def match_resume(
                 result["matched_skills"],
 
             missing_skills=
-                result["missing_skills"]
+                result["missing_skills"],
+
+            resume_text=
+                resume_text,
+
+            job_description=
+                job_description,
+
+            analysis_result=
+                result,
         )
 
         # ----------------------------------------------------

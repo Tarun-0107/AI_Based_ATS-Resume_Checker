@@ -142,6 +142,33 @@ Example PowerShell configuration:
 
 The 3D talent landscape is a PCA projection of indexed profile representations. It is for exploration only; distances and clusters are not candidate rankings.
 
+## Local AI and RAG with Ollama
+
+TalentOS can optionally generate a grounded local AI assessment after each
+analysis. The retrieval layer selects the resume sentences most relevant to the
+detected job skills, then sends only that evidence, the role requirements, and
+the explainable matching results to Ollama.
+
+Install Ollama from https://ollama.com, then pull the recommended local model:
+
+    ollama pull qwen2.5:7b
+
+Keep Ollama running:
+
+    ollama serve
+
+The API automatically uses Ollama at http://127.0.0.1:11434. When the model is
+available, TalentOS shows a candidate summary, evidence highlights, targeted
+interview questions, and suggested follow-up actions. If Ollama is offline,
+the app remains fully usable with deterministic, rule-based feedback.
+
+Optional configuration:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| OLLAMA_URL | http://127.0.0.1:11434 | Local Ollama service address |
+| OLLAMA_MODEL | qwen2.5:7b | Model used for grounded analysis |
+
 ## Production checklist
 
 Before production use:

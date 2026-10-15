@@ -123,6 +123,31 @@ def render_result(result: dict[str, Any]) -> None:
     with b:
         st.markdown('<div class="section-title">Gaps to validate</div>',unsafe_allow_html=True);chips(result.get("missing_skills",[]),"gap");feedback=result.get("feedback",{}) or {};st.markdown('<div class="section-title">Recommended follow-up</div>',unsafe_allow_html=True);st.caption(feedback.get("summary","Use the evidence above to guide a structured interview."))
         for item in feedback.get("recommendations",[]):st.markdown(f'<div class="recommendation">{html.escape(str(item))}</div>',unsafe_allow_html=True)
+    ai_brief = feedback.get("ai_brief")
+    evidence = feedback.get("retrieved_evidence", [])
+    st.markdown('<div class="section-title">Grounded AI assessment</div>',unsafe_allow_html=True)
+    if ai_brief:
+        st.success(f'Local Ollama RAG analysis · {ai_brief.get("model", "configured model")}')
+        first, second = st.columns(2, gap="large")
+        with first:
+            st.markdown("#### Evidence highlights")
+            for item in ai_brief.get("evidence_highlights", []):
+                st.markdown(f"- {item}")
+            st.markdown("#### Interview questions")
+            for question in ai_brief.get("interview_questions", []):
+                st.markdown(f"- {question}")
+        with second:
+            st.markdown("#### Suggested next steps")
+            for item in ai_brief.get("next_steps", []):
+                st.markdown(f"- {item}")
+            st.caption("Generated from retrieved resume evidence and role requirements. Review before making decisions.")
+    else:
+        model = (feedback.get("ollama") or {}).get("model", "qwen2.5:7b")
+        st.info(f"Rules-based feedback is active. To enable local RAG analysis, start Ollama and run: ollama pull {model}")
+    if evidence:
+        with st.expander("View retrieved resume evidence"):
+            for item in evidence:
+                st.markdown(f'> {item.get("text", "")}')
     ranked=result.get("ranked_resumes",[])
     if ranked:
         st.markdown('<div class="section-title">Comparable indexed profiles</div>',unsafe_allow_html=True);table=pd.DataFrame(ranked).rename(columns={"resume_id":"Profile ID","similarity_score":"Similarity","rank":"Rank"});table["Similarity"]=table["Similarity"].map(lambda v:f"{float(v)*100:.1f}%");st.dataframe(table,use_container_width=True)
